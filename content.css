@@ -1,0 +1,300 @@
+/* DocuSign Tracker - Content Script Styles */
+
+/* CSS Variables */
+#ds-tracker-btn,
+#ds-tracker-modal,
+#ds-tracker-notification {
+  --ds-bg-primary: #0f1419;
+  --ds-bg-secondary: #1a1f26;
+  --ds-bg-tertiary: #252b33;
+  --ds-text-primary: #e7e9ea;
+  --ds-text-secondary: #8b98a5;
+  --ds-text-muted: #6e7681;
+  --ds-accent: #1d9bf0;
+  --ds-accent-hover: #1a8cd8;
+  --ds-success: #00ba7c;
+  --ds-danger: #f4212e;
+  --ds-border: #2f3336;
+  --ds-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --ds-radius: 12px;
+  --ds-radius-sm: 6px;
+}
+
+/* Floating Capture Button */
+#ds-tracker-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, var(--ds-accent) 0%, #0d7cd5 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: var(--ds-shadow), 0 0 0 0 rgba(29, 155, 240, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: ds-tracker-pulse 2s ease-in-out infinite;
+}
+
+#ds-tracker-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: var(--ds-shadow), 0 12px 32px rgba(29, 155, 240, 0.3);
+  animation: none;
+}
+
+#ds-tracker-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+#ds-tracker-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+@keyframes ds-tracker-pulse {
+  0%, 100% {
+    box-shadow: var(--ds-shadow), 0 0 0 0 rgba(29, 155, 240, 0.4);
+  }
+  50% {
+    box-shadow: var(--ds-shadow), 0 0 0 8px rgba(29, 155, 240, 0);
+  }
+}
+
+/* Modal */
+#ds-tracker-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+#ds-tracker-modal.ds-tracker-hidden {
+  display: none;
+}
+
+.ds-tracker-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.ds-tracker-content {
+  position: relative;
+  width: 90%;
+  max-width: 420px;
+  background: var(--ds-bg-secondary);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  box-shadow: var(--ds-shadow);
+  overflow: hidden;
+  animation: ds-tracker-modal-in 0.25s ease;
+}
+
+@keyframes ds-tracker-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.ds-tracker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--ds-bg-primary);
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.ds-tracker-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ds-text-primary);
+}
+
+.ds-tracker-close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--ds-text-muted);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: var(--ds-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.ds-tracker-close:hover {
+  background: var(--ds-bg-tertiary);
+  color: var(--ds-text-primary);
+}
+
+.ds-tracker-body {
+  padding: 20px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.ds-tracker-field {
+  margin-bottom: 16px;
+}
+
+.ds-tracker-field:last-child {
+  margin-bottom: 0;
+}
+
+.ds-tracker-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ds-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ds-tracker-field input,
+.ds-tracker-field select,
+.ds-tracker-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--ds-bg-tertiary);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-text-primary);
+  font-size: 14px;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.ds-tracker-field input::placeholder,
+.ds-tracker-field textarea::placeholder {
+  color: var(--ds-text-muted);
+}
+
+.ds-tracker-field input:focus,
+.ds-tracker-field select:focus,
+.ds-tracker-field textarea:focus {
+  outline: none;
+  border-color: var(--ds-accent);
+  box-shadow: 0 0 0 3px rgba(29, 155, 240, 0.15);
+}
+
+.ds-tracker-field textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.ds-tracker-field select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%238b98a5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+.ds-tracker-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 20px;
+  background: var(--ds-bg-primary);
+  border-top: 1px solid var(--ds-border);
+}
+
+.ds-tracker-btn-cancel,
+.ds-tracker-btn-save {
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--ds-radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ds-tracker-btn-cancel {
+  background: var(--ds-bg-tertiary);
+  color: var(--ds-text-primary);
+  border: 1px solid var(--ds-border);
+}
+
+.ds-tracker-btn-cancel:hover {
+  background: var(--ds-bg-primary);
+  border-color: var(--ds-text-muted);
+}
+
+.ds-tracker-btn-save {
+  background: var(--ds-accent);
+  color: white;
+}
+
+.ds-tracker-btn-save:hover {
+  background: var(--ds-accent-hover);
+  transform: translateY(-1px);
+}
+
+.ds-tracker-btn-save:active {
+  transform: translateY(0);
+}
+
+/* Notification */
+#ds-tracker-notification {
+  position: fixed;
+  bottom: 90px;
+  right: 24px;
+  z-index: 2147483647;
+  padding: 12px 20px;
+  background: var(--ds-bg-secondary);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-text-primary);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  box-shadow: var(--ds-shadow);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+#ds-tracker-notification.ds-tracker-notification-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#ds-tracker-notification.ds-tracker-notification-success {
+  border-left: 3px solid var(--ds-success);
+}
+
+#ds-tracker-notification.ds-tracker-notification-error {
+  border-left: 3px solid var(--ds-danger);
+}
+
